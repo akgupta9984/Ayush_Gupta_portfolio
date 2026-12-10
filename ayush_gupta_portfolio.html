@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ayush Gupta — aspiring Data Analyst working with Python, SQL, Power BI, Excel and real-world datasets.">
+  <meta name="theme-color" content="#0b0d12">
+  <title>Ayush Gupta | Data Analyst Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0d12; --panel: #121620; --panel2: #171d29; --line: #252d3b;
+      --text: #f3f6fc; --muted: #9ba7b9; --blue: #72a7ff; --cyan: #74e0d0;
+      --max: 1120px; --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: Manrope, sans-serif; line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
+    .wrap { width: min(var(--max), calc(100% - 44px)); margin: auto; }
+    .topbar { position: sticky; top: 0; z-index: 20; background: rgba(11,13,18,.86); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255,255,255,.07); }
+    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-weight: 800; letter-spacing: -.04em; font-size: 1.05rem; }
+    .brand span { color: var(--blue); }
+    .navlinks { display: flex; align-items: center; gap: 25px; color: var(--muted); font-size: .84rem; }
+    .navlinks a:hover { color: var(--text); }
+    .menu { display: none; background: none; border: 1px solid var(--line); color: var(--text); border-radius: 10px; padding: 8px 11px; }
+    .hero { padding: 112px 0 96px; position: relative; overflow: hidden; }
+    .hero:before { content:""; position:absolute; width:520px; height:520px; right:-130px; top:-190px; background: radial-gradient(circle, rgba(73,127,224,.19), transparent 68%); pointer-events:none; }
+    .eyebrow { color: var(--cyan); font: 500 .76rem "DM Mono", monospace; letter-spacing: .13em; text-transform: uppercase; }
+    h1 { font-size: clamp(3rem, 8vw, 6.5rem); letter-spacing: -.075em; line-height: .99; margin: 22px 0; max-width: 850px; }
+    h1 em { color: var(--blue); font-style: normal; }
+    .hero-copy { max-width: 680px; color: var(--muted); font-size: clamp(1rem, 2vw, 1.16rem); }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:32px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:9px; border-radius: 11px; padding: 12px 18px; font-weight:700; font-size:.88rem; border:1px solid var(--line); transition:.2s ease; }
+    .btn.primary { background:var(--blue); color:#08101e; border-color:var(--blue); }
+    .btn:hover { transform:translateY(-2px); border-color:var(--blue); }
+    .quick { display:flex; flex-wrap:wrap; gap:24px; margin-top:42px; color:var(--muted); font: .76rem "DM Mono", monospace; }
+    .quick span:before { content:""; display:inline-block; width:6px; height:6px; background:var(--cyan); border-radius:50%; margin:0 9px 1px 0; }
+    section { padding: 82px 0; border-top:1px solid rgba(255,255,255,.065); }
+    .section-head { display:flex; align-items:end; justify-content:space-between; gap:20px; margin-bottom:34px; }
+    .section-num { color:var(--cyan); font: .75rem "DM Mono", monospace; letter-spacing:.12em; }
+    h2 { font-size: clamp(2rem, 4vw, 3.2rem); letter-spacing:-.06em; line-height:1.1; margin:10px 0 0; }
+    .section-note { max-width:420px; color:var(--muted); font-size:.9rem; }
+    .about-grid { display:grid; grid-template-columns: 1.3fr .7fr; gap:22px; }
+    .card { background:linear-gradient(145deg, var(--panel), #10141d); border:1px solid var(--line); border-radius:var(--radius); padding:26px; }
+    .card p { color:var(--muted); margin:0 0 14px; }
+    .card p:last-child { margin-bottom:0; }
+    .stat { padding:22px 0; border-bottom:1px solid var(--line); }
+    .stat:last-child { border:0; padding-bottom:0; }
+    .stat strong { display:block; font-size:1.5rem; letter-spacing:-.05em; }
+    .stat span { color:var(--muted); font-size:.82rem; }
+    .skills { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    .skillbox { background:var(--panel); border:1px solid var(--line); border-radius:15px; padding:22px; }
+    .skillbox h3 { margin:0 0 15px; font-size:1rem; }
+    .tags { display:flex; flex-wrap:wrap; gap:8px; }
+    .tag { color:#cbd7e8; background:#1b2432; border:1px solid #2b394c; border-radius:8px; padding:6px 9px; font-size:.76rem; }
+    .projects { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
+    .project { display:flex; flex-direction:column; min-height:100%; }
+    .project-top { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:22px; }
+    .project-index { font: .78rem "DM Mono", monospace; color:var(--cyan); }
+    .status { font-size:.7rem; color:#b9c8dc; border:1px solid #35445a; padding:5px 9px; border-radius:30px; }
+    .project h3 { font-size:1.45rem; letter-spacing:-.04em; margin:0 0 10px; }
+    .project p { color:var(--muted); font-size:.9rem; margin:0 0 18px; }
+    .project ul { color:#c4cedd; padding-left:18px; margin:0 0 22px; font-size:.85rem; }
+    .project li { margin:7px 0; }
+    .project .tags { margin-top:auto; }
+    .project-foot { border-top:1px solid var(--line); margin-top:22px; padding-top:16px; color:var(--muted); font-size:.78rem; }
+    .experience { display:grid; grid-template-columns:220px 1fr; gap:30px; padding:26px 0; border-bottom:1px solid var(--line); }
+    .date { color:var(--cyan); font: .77rem "DM Mono", monospace; }
+    .experience h3 { margin:0 0 4px; font-size:1.2rem; }
+    .company { color:var(--muted); font-size:.88rem; margin-bottom:14px; }
+    .experience ul { margin:0; padding-left:18px; color:#c3ccda; font-size:.88rem; }
+    .experience li { margin:7px 0; }
+    .education { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+    .edu-card h3 { margin:0 0 6px; font-size:1.1rem; }
+    .edu-card .sub { color:var(--blue); font-size:.84rem; margin-bottom:12px; }
+    .edu-card p { color:var(--muted); font-size:.85rem; margin:0; }
+    .learning { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .learning .card h3 { margin:0 0 12px; }
+    .learning ul { color:var(--muted); padding-left:18px; margin:0; font-size:.88rem; }
+    .contact { text-align:center; padding:78px 28px; background:radial-gradient(ellipse at 50% 0%, rgba(75,130,224,.14), transparent 60%), var(--panel); border:1px solid var(--line); border-radius:24px; }
+    .contact h2 { max-width:680px; margin:12px auto; }
+    .contact p { color:var(--muted); max-width:580px; margin:16px auto 26px; }
+    footer { padding:28px 0; color:var(--muted); font-size:.77rem; }
+    .footer-inner { display:flex; justify-content:space-between; gap:15px; flex-wrap:wrap; }
+    .socials { display:flex; gap:18px; }
+    .socials a { color:#c5d0df; }
+    .socials a:hover { color:var(--blue); }
+    @media (max-width:800px) {
+      .navlinks { display:none; position:absolute; top:72px; left:0; right:0; padding:18px 22px; background:#10141d; border-bottom:1px solid var(--line); flex-direction:column; align-items:flex-start; }
+      .navlinks.open { display:flex; } .menu { display:block; }
+      .about-grid, .skills { grid-template-columns:1fr; }
+      .section-head { display:block; } .section-note { margin-top:12px; }
+      .experience { grid-template-columns:1fr; gap:8px; }
+    }
+    @media (max-width:600px) {
+      .wrap { width:min(100% - 32px, var(--max)); }
+      .hero { padding:82px 0 70px; }
+      section { padding:62px 0; }
+      .projects, .education, .learning { grid-template-columns:1fr; }
+      .card { padding:21px; }
+      .quick { gap:12px 18px; }
+    }
+    @media print {
+      .topbar, .actions, .menu { display:none !important; }
+      body { background:#0b0d12 !important; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+      section { break-inside:avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="#home">AYUSH<span>.</span></a>
+      <button class="menu" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+      <div class="navlinks" id="navLinks">
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a>
+        <a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home" style="border:0">
+      <div class="wrap">
+        <div class="eyebrow">Data Analytics · Software Development</div>
+        <h1>Hi, I'm Ayush.<br>I make data <em>make sense.</em></h1>
+        <p class="hero-copy">Aspiring Data Analyst with a software development foundation. I use Python, SQL, Excel and Power BI to explore datasets, uncover patterns and turn information into clear, practical insights.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">Explore my work <span aria-hidden="true">↗</span></a>
+          <a class="btn" href="https://github.com/akgupta9984" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <a class="btn" href="https://www.linkedin.com/in/ayushgupta0608" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        </div>
+        <div class="quick"><span>Python & Pandas</span><span>SQL</span><span>Power BI</span><span>Excel</span></div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-num">01 / ABOUT</div><h2>A little about me.</h2></div>
+          <p class="section-note">Curiosity about how things work brought me to software. Curiosity about what the data says is shaping where I go next.</p>
+        </div>
+        <div class="about-grid">
+          <div class="card">
+            <p>I'm a B.Voc Software Development student at Ramanujan College, University of Delhi, building my career in Data Analytics. My background combines programming and application development with hands-on work in data exploration and analysis.</p>
+            <p>I'm currently strengthening my skills in Python, Pandas, SQL, Excel and Power BI through structured learning and practical projects. I enjoy working through real datasets, understanding data quality issues, and communicating findings in a way that supports better decisions.</p>
+            <p>My immediate goal is to contribute as a Data Analyst. Over time, I want to grow toward Data Engineering and Analytics Engineering.</p>
+          </div>
+          <div class="card">
+            <div class="stat"><strong>Python + SQL</strong><span>Core analytical toolkit</span></div>
+            <div class="stat"><strong>Data to insight</strong><span>Exploration, cleaning and analysis</span></div>
+            <div class="stat"><strong>Software foundation</strong><span>Development and problem-solving experience</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-num">02 / TOOLKIT</div><h2>Skills & technologies.</h2></div>
+          <p class="section-note">A growing toolkit across data analysis, business intelligence and software development.</p>
+        </div>
+        <div class="skills">
+          <div class="skillbox"><h3>Data & Programming</h3><div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">SQL</span><span class="tag">Java</span><span class="tag">Data Cleaning</span><span class="tag">EDA</span><span class="tag">Statistical Analysis</span><span class="tag">Statistical Modeling</span></div></div>
+          <div class="skillbox"><h3>Analytics & BI</h3><div class="tags"><span class="tag">Microsoft Excel</span><span class="tag">Power BI</span><span class="tag">Data Visualization</span><span class="tag">Dashboarding</span><span class="tag">Business Reporting</span></div></div>
+          <div class="skillbox"><h3>Development & Tools</h3><div class="tags"><span class="tag">JavaScript</span><span class="tag">React.js</span><span class="tag">Node.js</span><span class="tag">Express.js</span><span class="tag">MongoDB</span><span class="tag">REST APIs</span><span class="tag">Git</span><span class="tag">Postman</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-num">03 / SELECTED WORK</div><h2>Projects with purpose.</h2></div>
+          <p class="section-note">Practical work that reflects my interest in analytics, machine learning and solving technical problems.</p>
+        </div>
+        <div class="projects">
+          <article class="card project">
+            <div class="project-top"><span class="project-index">PROJECT 01</span><span class="status">In progress</span></div>
+            <h3>Olist E-commerce Data Analysis</h3>
+            <p>Exploratory analysis of a real-world Brazilian e-commerce dataset to examine order operations, product revenue, freight and delivery performance.</p>
+            <ul>
+              <li>Inspected multiple related CSV datasets and assessed missing values.</li>
+              <li>Used Pandas filtering, Boolean masks and groupby analysis to investigate data quality and order status.</li>
+              <li>Converted order timestamps and analysed delivery performance.</li>
+              <li>Calculated product revenue of R$13.59M and freight value of R$2.25M.</li>
+            </ul>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Jupyter</span><span class="tag">EDA</span></div>
+            <div class="project-foot">Focus: data cleaning · exploratory analysis · business metrics</div>
+          </article>
+          <article class="card project">
+            <div class="project-top"><span class="project-index">PROJECT 02</span><span class="status">Developed</span></div>
+            <h3>CauSense — AI Root Cause Detection</h3>
+            <p>A machine-learning prototype exploring anomaly detection and potential root-cause classification for microservices using simulated operational data.</p>
+            <ul>
+              <li>Implemented Isolation Forest for anomaly detection.</li>
+              <li>Used Random Forest for root-cause classification.</li>
+              <li>Built an interactive application interface with Streamlit and a Flask-based workflow.</li>
+              <li>Achieved approximately 70.3% test accuracy in the classification workflow.</li>
+            </ul>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Scikit-learn</span><span class="tag">Flask</span><span class="tag">Streamlit</span></div>
+            <div class="project-foot">Focus: machine learning · anomaly detection · classification</div>
+          </article>
+        </div>
+        <p style="color:var(--muted);font-size:.78rem;margin-top:18px">Project repositories and dashboard demonstrations can be linked here once the final public URLs are ready.</p>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-num">04 / EXPERIENCE</div><h2>Where I've contributed.</h2></div>
+          <p class="section-note">Hands-on exposure to collaborative software development and application engineering.</p>
+        </div>
+        <div class="experience">
+          <div class="date">APR 2026 — JUN 2026</div>
+          <div>
+            <h3>MERN Stack Developer Intern / Trainee</h3>
+            <div class="company">Santomeridia Research Labs</div>
+            <ul>
+              <li>Contributed to backend development tasks for a food delivery application using Node.js and Express.js.</li>
+              <li>Worked with MongoDB and Prisma for database-related operations.</li>
+              <li>Worked with JWT authentication and role-based access control concepts.</li>
+              <li>Contributed to an administrative dashboard and code optimization for an existing educational application.</li>
+              <li>Used Postman to test and debug APIs in a collaborative development workflow.</li>
+            </ul>
+            <div class="tags" style="margin-top:16px"><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">MongoDB</span><span class="tag">Prisma</span><span class="tag">JWT</span><span class="tag">React</span><span class="tag">Postman</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-num">05 / EDUCATION</div><h2>Learning by building.</h2></div>
+        </div>
+        <div class="education">
+          <div class="card edu-card">
+            <h3>Ramanujan College</h3><div class="sub">University of Delhi · B.Voc Software Development</div>
+            <p>Undergraduate study focused on software development, programming and related computing foundations. Expected completion: 2027.</p>
+          </div>
+          <div class="card edu-card">
+            <h3>Saint Mary's School</h3><div class="sub">ISC Class XII · 2022</div>
+            <p>87% · ICSE Class X (2020): 89%.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="learning">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-num">06 / CONTINUOUS LEARNING</div><h2>Currently sharpening my edge.</h2></div>
+        </div>
+        <div class="learning">
+          <div class="card">
+            <h3>IBM-powered Data Analytics Training</h3>
+            <p style="color:var(--muted);font-size:.85rem;margin:0 0 12px">Coding Ninjas · Learning track</p>
+            <ul><li>Microsoft Excel</li><li>Power BI</li><li>SQL</li><li>Python for data analysis</li><li>Generative AI foundations</li></ul>
+          </div>
+          <div class="card">
+            <h3>Current focus</h3>
+            <ul><li>Building end-to-end analysis projects with real datasets.</li><li>Improving SQL querying and analytical problem-solving.</li><li>Developing interactive Power BI dashboards.</li><li>Strengthening Python and Pandas fundamentals through practice.</li><li>Learning to communicate findings in a business context.</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact">
+          <div class="eyebrow">07 / GET IN TOUCH</div>
+          <h2>Have a data problem worth solving?</h2>
+          <p>I'm open to entry-level Data Analyst opportunities, internships, collaborative projects and conversations with people working in analytics.</p>
+          <div class="actions" style="justify-content:center">
+            <a class="btn primary" href="https://www.linkedin.com/in/ayushgupta0608" target="_blank" rel="noreferrer">Connect on LinkedIn ↗</a>
+            <a class="btn" href="https://github.com/akgupta9984" target="_blank" rel="noreferrer">Explore GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> Ayush Gupta. Built with curiosity and code.</span>
+      <div class="socials"><a href="https://www.linkedin.com/in/ayushgupta0608" target="_blank" rel="noreferrer">LinkedIn</a><a href="https://github.com/akgupta9984" target="_blank" rel="noreferrer">GitHub</a><a href="#home">Back to top ↑</a></div>
+    </div>
+  </footer>
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
